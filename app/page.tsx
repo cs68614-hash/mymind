@@ -39,8 +39,21 @@ export default function HomePage() {
             Repository Docs
           </a>
         </div>
+        <footer className="footer">
+          <div>
+            <p className="footerLabel">mymind</p>
+            <p className="footerCopy">
+              A Symphony and harness engineering playground for testing autonomous issue delivery.
+            </p>
+          </div>
+          <div className="footerLinks">
+            <a href="https://github.com/cs68614-hash/mymind">GitHub Repository</a>
+            <a href="https://github.com/cs68614-hash/mymind/blob/main/WORKFLOW.md">
+              Workflow Setup
+            </a>
+          </div>
+        </footer>
       </section>
     </main>
   );
 }
-
