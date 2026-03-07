@@ -58,11 +58,11 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
 
   return (
     <main className="shell">
-      <section className="hero">
-        <div className="heroBar">
+      <div className="frame">
+        <header className="heroBar">
           <div className="heroCopy">
-            <p className="eyebrow">Harness Engineering Playground</p>
-            <h1 className="title">mymind</h1>
+            <p className="shellLabel">Harness Engineering Playground</p>
+            <p className="shellTitle">mymind</p>
           </div>
           <button
             type="button"
@@ -80,9 +80,9 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
               </span>
             </span>
           </button>
-        </div>
+        </header>
         {children}
-      </section>
+      </div>
     </main>
   );
 }

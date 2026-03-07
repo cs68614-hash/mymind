@@ -1,30 +1,32 @@
 :root {
   color-scheme: light;
-  --bg: #f3efe6;
-  --panel: rgba(255, 255, 255, 0.78);
-  --panel-strong: rgba(255, 255, 255, 0.88);
-  --text: #1f2430;
-  --muted: #5c6472;
-  --accent: #1d5c63;
-  --accent-soft: #d8ede8;
-  --border: rgba(31, 36, 48, 0.12);
-  --shadow: 0 20px 60px rgba(20, 30, 48, 0.12);
+  --bg: #f5f5f7;
+  --bg-secondary: #fbfbfd;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.86);
+  --text: #111111;
+  --muted: #52525b;
+  --accent: #0066cc;
+  --accent-strong: #004999;
+  --border: rgba(17, 17, 17, 0.08);
+  --shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
   --button-text: #ffffff;
   --toggle-bg: rgba(255, 255, 255, 0.74);
-  --toggle-knob: linear-gradient(135deg, #fef9c3, #f59e0b);
+  --toggle-knob: linear-gradient(135deg, #fff7cc, #ffbf47);
   --toggle-shift: 0%;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1722;
-  --panel: rgba(14, 24, 37, 0.74);
-  --panel-strong: rgba(18, 31, 47, 0.92);
-  --text: #edf4ff;
-  --muted: #adc0d7;
-  --accent: #8bd3dd;
-  --accent-soft: rgba(91, 175, 184, 0.18);
-  --border: rgba(173, 192, 215, 0.18);
+  --bg: #05070b;
+  --bg-secondary: #10131a;
+  --panel: rgba(18, 22, 31, 0.7);
+  --panel-strong: rgba(20, 25, 36, 0.88);
+  --text: #f5f5f7;
+  --muted: #b7bcc7;
+  --accent: #7ab8ff;
+  --accent-strong: #9dcbff;
+  --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
   --button-text: #08111b;
   --toggle-bg: rgba(10, 18, 28, 0.9);
@@ -44,11 +46,11 @@ body {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(29, 92, 99, 0.18), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(196, 136, 89, 0.2), transparent 25%),
-    var(--bg);
+    radial-gradient(circle at top, rgba(98, 160, 255, 0.22), transparent 28%),
+    radial-gradient(circle at 80% 15%, rgba(255, 196, 104, 0.18), transparent 22%),
+    linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg) 30%, var(--bg) 100%);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "SF Pro Display", "Avenir Next", "Helvetica Neue", sans-serif;
   transition:
     background-color 320ms ease,
     color 320ms ease,
@@ -61,38 +63,38 @@ a {
 
 .shell {
   min-height: 100vh;
-  padding: 48px 20px;
+  padding: 24px 20px 72px;
 }
 
-.hero {
-  max-width: 980px;
+.frame {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--panel);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow);
-  transition:
-    background-color 320ms ease,
-    border-color 320ms ease,
-    box-shadow 320ms ease,
-    transform 320ms ease;
+}
+
+.pageStack {
+  display: grid;
+  gap: 24px;
 }
 
 .heroBar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
+  margin-bottom: 24px;
+  padding: 0 4px;
 }
 
 .heroCopy {
   min-width: 0;
 }
 
-.eyebrow {
-  margin: 0 0 16px;
+.shellLabel,
+.eyebrow,
+.sectionLabel,
+.footerLabel,
+.highlightValue {
+  margin: 0;
   color: var(--accent);
   font-size: 0.85rem;
   font-weight: 700;
@@ -100,61 +102,225 @@ a {
   text-transform: uppercase;
 }
 
-.title {
-  margin: 0;
-  font-size: clamp(3rem, 9vw, 6rem);
-  line-height: 0.94;
+.shellTitle {
+  margin: 8px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
-.lede {
-  max-width: 40rem;
-  margin: 24px 0 0;
-  font-size: 1.1rem;
-  line-height: 1.7;
+.heroPanel,
+.spotlightPanel,
+.closingPanel,
+.featureCard,
+.highlightCard {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.heroPanel {
+  display: grid;
+  gap: 28px;
+  padding: 40px;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.heroCopyBlock {
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(3.8rem, 10vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.heroLede,
+.spotlightCopy p,
+.featureCard p,
+.closingPanel p,
+.footerCopy,
+.highlightLabel {
+  margin: 0;
   color: var(--muted);
 }
 
-.grid {
+.heroLede {
+  max-width: 42rem;
+  margin-top: 24px;
+  font-size: 1.18rem;
+  line-height: 1.75;
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 320px;
+  border-radius: 32px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12)),
+    linear-gradient(135deg, rgba(0, 102, 204, 0.22), rgba(255, 196, 104, 0.12));
+  overflow: hidden;
+}
+
+.heroOrb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(8px);
+}
+
+.heroOrbLarge {
+  top: 48px;
+  right: 12%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(122, 184, 255, 0.9), rgba(122, 184, 255, 0.05));
+}
+
+.heroOrbSmall {
+  bottom: 36px;
+  left: 10%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(255, 208, 121, 0.9), rgba(255, 208, 121, 0.05));
+}
+
+.heroGlass {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  max-width: 260px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  backdrop-filter: blur(20px);
+}
+
+.heroGlass p {
+  margin: 0;
+}
+
+.highlightStrip {
+  display: grid;
+  gap: 16px;
+}
+
+.highlightCard {
+  padding: 24px;
+  border-radius: 28px;
+}
+
+.highlightValue {
+  margin-bottom: 18px;
+  font-size: 0.76rem;
+}
+
+.highlightLabel {
+  font-size: 1.15rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.spotlightPanel {
+  display: grid;
+  gap: 24px;
+  padding: 34px;
+  border-radius: 36px;
+}
+
+.spotlightCopy h2,
+.closingPanel h2 {
+  margin: 12px 0 18px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+
+.spotlightCopy p,
+.closingPanel p,
+.featureCard p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.spotlightStage {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.04), rgba(17, 17, 17, 0.12)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04));
+}
+
+.spotlightScreen {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(122, 184, 255, 0.55), transparent 28%),
+    radial-gradient(circle at 50% 58%, rgba(255, 208, 121, 0.38), transparent 34%),
+    linear-gradient(180deg, rgba(10, 14, 22, 0.95), rgba(20, 28, 44, 0.88));
+  overflow: hidden;
+  box-shadow: 0 40px 90px rgba(15, 23, 42, 0.26);
+}
+
+.spotlightGlow {
+  position: absolute;
+  inset: 18% 22%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26), transparent 70%);
+}
+
+.spotlightCaption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.featureGrid {
   display: grid;
   gap: 18px;
-  margin-top: 36px;
 }
 
-.card {
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--panel-strong);
-  transition:
-    background-color 320ms ease,
-    border-color 320ms ease,
-    transform 320ms ease;
+.featureCard {
+  padding: 28px;
+  border-radius: 28px;
 }
 
-.card h2 {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-}
-
-.card p {
-  margin: 0;
-  line-height: 1.6;
-  color: var(--muted);
+.closingPanel {
+  padding: 38px;
+  border-radius: 36px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 180px;
-  padding: 12px 18px;
+  min-width: 185px;
+  padding: 13px 20px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--accent);
@@ -170,31 +336,19 @@ a {
 
 .button.secondary {
   border-color: var(--border);
-  background: transparent;
+  background: var(--panel-strong);
   color: var(--text);
 }
 
 .footer {
   display: grid;
   gap: 18px;
-  margin-top: 42px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-}
-
-.footerLabel {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: 8px 4px 0;
 }
 
 .footerCopy {
   max-width: 32rem;
   margin: 10px 0 0;
-  color: var(--muted);
   line-height: 1.6;
 }
 
@@ -233,7 +387,8 @@ a {
 .themeToggle:focus-visible,
 .button:hover,
 .button:focus-visible,
-.card:hover {
+.featureCard:hover,
+.highlightCard:hover {
   transform: translateY(-2px);
 }
 
@@ -320,7 +475,14 @@ html[data-theme="light"] .themeToggleIconMoon {
 }
 
 @media (min-width: 800px) {
-  .grid {
+  .heroPanel,
+  .spotlightPanel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    align-items: center;
+  }
+
+  .highlightStrip,
+  .featureGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -331,16 +493,31 @@ html[data-theme="light"] .themeToggleIconMoon {
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding: 24px;
-  }
-
   .heroBar {
-    align-items: stretch;
+    align-items: flex-start;
+    padding: 0;
     gap: 18px;
   }
 
   .themeToggle {
     align-self: flex-end;
+  }
+
+  .heroPanel,
+  .spotlightPanel,
+  .closingPanel {
+    padding: 24px;
+    border-radius: 28px;
+  }
+
+  .heroVisual,
+  .spotlightStage {
+    min-height: 260px;
+  }
+
+  .heroGlass {
+    right: 18px;
+    bottom: 18px;
+    max-width: 210px;
   }
 }

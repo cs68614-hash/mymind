@@ -3,14 +3,16 @@ import userEvent from "@testing-library/user-event";
 import HomePage from "./page";
 
 describe("HomePage", () => {
-  it("renders the product name, workflow context, and footer links", () => {
+  it("renders the refreshed Apple-inspired homepage content and footer links", () => {
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { name: "mymind" })).toBeInTheDocument();
-    expect(screen.getByText(/Symphony workflow/i)).toBeInTheDocument();
+    expect(screen.getByText("Harness Engineering Playground")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Think in calm layers." }),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /A Symphony and harness engineering playground for testing autonomous issue delivery\./i,
+        /mymind now opens like a product page instead of a utility card/i,
       ),
     ).toBeInTheDocument();
     expect(
