@@ -2,12 +2,34 @@
   color-scheme: light;
   --bg: #f3efe6;
   --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: rgba(255, 255, 255, 0.88);
   --text: #1f2430;
   --muted: #5c6472;
   --accent: #1d5c63;
   --accent-soft: #d8ede8;
   --border: rgba(31, 36, 48, 0.12);
   --shadow: 0 20px 60px rgba(20, 30, 48, 0.12);
+  --button-text: #ffffff;
+  --toggle-bg: rgba(255, 255, 255, 0.74);
+  --toggle-knob: linear-gradient(135deg, #fef9c3, #f59e0b);
+  --toggle-shift: 0%;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1722;
+  --panel: rgba(14, 24, 37, 0.74);
+  --panel-strong: rgba(18, 31, 47, 0.92);
+  --text: #edf4ff;
+  --muted: #adc0d7;
+  --accent: #8bd3dd;
+  --accent-soft: rgba(91, 175, 184, 0.18);
+  --border: rgba(173, 192, 215, 0.18);
+  --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  --button-text: #08111b;
+  --toggle-bg: rgba(10, 18, 28, 0.9);
+  --toggle-knob: linear-gradient(135deg, #dbeafe, #60a5fa);
+  --toggle-shift: 100%;
 }
 
 * {
@@ -27,6 +49,10 @@ body {
     var(--bg);
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
+  transition:
+    background-color 320ms ease,
+    color 320ms ease,
+    background-image 400ms ease;
 }
 
 a {
@@ -47,6 +73,22 @@ a {
   background: var(--panel);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease,
+    transform 320ms ease;
+}
+
+.heroBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heroCopy {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -82,7 +124,11 @@ a {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--panel-strong);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    transform 320ms ease;
 }
 
 .card h2 {
@@ -112,9 +158,14 @@ a {
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--accent);
-  color: white;
+  color: var(--button-text);
   font-weight: 700;
   text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
 }
 
 .button.secondary {
@@ -159,6 +210,115 @@ a {
   text-underline-offset: 0.18em;
 }
 
+.themeToggle {
+  position: relative;
+  flex: none;
+  width: 82px;
+  height: 48px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--toggle-bg);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    transform 220ms ease,
+    box-shadow 280ms ease;
+}
+
+.themeToggle:hover,
+.themeToggle:focus-visible,
+.button:hover,
+.button:focus-visible,
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.themeToggle:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.themeToggleTrack {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.themeToggleTrack::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 38px;
+  border-radius: 999px;
+  background: var(--toggle-knob);
+  box-shadow: 0 10px 20px rgba(15, 23, 34, 0.2);
+  transform: translateX(var(--toggle-shift));
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 320ms ease;
+}
+
+.themeToggleIcon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition:
+    color 220ms ease,
+    opacity 220ms ease,
+    transform 320ms ease;
+}
+
+.themeToggleIcon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+html[data-theme="light"] .themeToggleIconSun,
+html[data-theme="dark"] .themeToggleIconMoon {
+  color: #0f1722;
+}
+
+html[data-theme="light"] .themeToggleIconMoon,
+html[data-theme="dark"] .themeToggleIconSun {
+  opacity: 0.55;
+}
+
+html[data-theme="dark"] .themeToggleIconSun {
+  transform: rotate(-20deg);
+}
+
+html[data-theme="light"] .themeToggleIconMoon {
+  transform: rotate(20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (min-width: 800px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -167,5 +327,20 @@ a {
   .footer {
     grid-template-columns: minmax(0, 1.6fr) auto;
     align-items: end;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 24px;
+  }
+
+  .heroBar {
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .themeToggle {
+    align-self: flex-end;
   }
 }
