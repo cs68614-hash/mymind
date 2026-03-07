@@ -26,10 +26,10 @@ agent:
   max_turns: 12
 codex:
   command: codex --config shell_environment_policy.inherit=all --model gpt-5.3-codex app-server
-  approval_policy: never
-  thread_sandbox: workspace-write
+  approval_policy: on-request
+  thread_sandbox: danger-full-access
   turn_sandbox_policy:
-    type: workspaceWrite
+    type: dangerFullAccess
 ---
 
 You are working on the Linear ticket `{{ issue.identifier }}` for the `mymind` repository.
