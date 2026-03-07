@@ -1,7 +1,7 @@
 ---
 tracker:
   kind: linear
-  project_slug: "replace-with-your-linear-project-slug"
+  project_slug: "mymind-44cbd75a6f84"
   active_states:
     - Todo
     - In Progress
@@ -19,7 +19,7 @@ workspace:
   root: ~/code/mymind-workspaces
 hooks:
   after_create: |
-    git clone --depth 1 git@github.com:YOUR_GITHUB_ORG_OR_USER/mymind.git .
+    git clone --depth 1 https://github.com/cs68614-hash/mymind.git .
     npm install
 agent:
   max_concurrent_agents: 4
@@ -68,4 +68,3 @@ Instructions:
 8. Prepare changes for review with a clean summary of what changed, what was validated, and any remaining risk.
 9. If the issue requires a PR, use the repo-local `commit`, `push`, `pull`, `land`, and `linear` skills where appropriate.
 10. If blocked by missing auth, external services, or unavailable tools, record the blocker clearly and stop.
-
