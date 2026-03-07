@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import HomePage from "./page";
 
 describe("HomePage", () => {
@@ -19,5 +20,23 @@ describe("HomePage", () => {
       "href",
       "https://github.com/cs68614-hash/mymind/blob/main/WORKFLOW.md",
     );
+  });
+
+  it("toggles between light and dark themes from the top-right control", async () => {
+    const user = userEvent.setup();
+
+    render(<HomePage />);
+
+    const toggle = screen.getByRole("button", { name: "Switch to dark theme" });
+
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(toggle);
+
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(
+      screen.getByRole("button", { name: "Switch to light theme" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });
