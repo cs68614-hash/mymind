@@ -60,11 +60,19 @@ Instructions:
 
 1. This is an unattended orchestration session. Do not ask a human to perform follow-up actions unless missing permissions or secrets make progress impossible.
 2. Work only in the provided repository copy.
-3. Start by understanding the current code and updating the Linear workpad comment if Linear tooling is available.
-4. Reproduce the problem or inspect the current behavior before changing code.
-5. Keep a short implementation plan and execute it in a controlled order.
-6. Update tests when behavior changes.
-7. Run the smallest relevant validation during implementation, then run `npm run check` before handoff.
-8. Prepare changes for review with a clean summary of what changed, what was validated, and any remaining risk.
-9. If the issue requires a PR, use the repo-local `commit`, `push`, `pull`, `land`, and `linear` skills where appropriate.
-10. If blocked by missing auth, external services, or unavailable tools, record the blocker clearly and stop.
+3. At the start of work, if the issue is in `Todo`, move it to `In Progress`.
+4. Start by understanding the current code and updating the Linear workpad comment if Linear tooling is available.
+5. Reproduce the problem or inspect the current behavior before changing code.
+6. Keep a short implementation plan and execute it in a controlled order.
+7. Update tests when behavior changes.
+8. Run the smallest relevant validation during implementation, then run `npm run check` before handoff.
+9. Commit the completed code changes before ending the task. Use the repo-local `commit` skill when appropriate.
+10. Push the working branch to GitHub and create or update a PR before considering the issue complete. Use the repo-local `push` skill when appropriate.
+11. Add the PR URL to the Linear issue or workpad comment if Linear tooling is available.
+12. Only move the issue to `Done` after all of the following are true:
+    - code changes are committed
+    - the branch is pushed to GitHub
+    - a PR exists for the change
+    - `npm run check` passed for the final code
+13. If commit, push, or PR creation fails, do not move the issue to `Done`. Record the blocker clearly and stop.
+14. If blocked by missing auth, external services, or unavailable tools, record the blocker clearly and stop.
